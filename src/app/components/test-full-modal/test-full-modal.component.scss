@@ -1,0 +1,25 @@
+.modal-content {
+    height: 50vh; /* Adjust this to your needs */
+    width: 50vw;
+  }
+  
+  mat-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+  
+  mat-card-content {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .container, .row {
+    height: 100%;
+  }
+  
+  button {
+    margin-top: 10px;
+  }
+  

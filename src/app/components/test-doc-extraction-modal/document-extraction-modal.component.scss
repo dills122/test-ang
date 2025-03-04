@@ -1,0 +1,49 @@
+.extraction-modal {
+    padding: 8px;
+    min-width: 320px;
+    max-width: 500px;
+    
+    .full-width {
+      width: 100%;
+    }
+    
+    .form-field {
+      margin-bottom: 20px;
+    }
+    
+    .page-range-label {
+      display: block;
+      font-size: 14px;
+      font-weight: 500;
+      margin-bottom: 8px;
+      color: rgba(0, 0, 0, 0.87);
+    }
+    
+    .range-type {
+      margin-bottom: 16px;
+      
+      mat-radio-button {
+        margin-right: 16px;
+        margin-bottom: 8px;
+        display: block;
+        
+        @media (min-width: 480px) {
+          display: inline-block;
+        }
+      }
+    }
+    
+    mat-dialog-actions {
+      padding-top: 16px;
+      
+      button + button {
+        margin-left: 8px;
+      }
+    }
+    
+    // Spinner in button alignment
+    button mat-spinner {
+      display: inline-block;
+      margin: 0 auto;
+    }
+  }

@@ -1,0 +1,87 @@
+<div class="extraction-modal">
+  <h2 mat-dialog-title>Extract Pages</h2>
+  
+  <mat-dialog-content>
+    <form [formGroup]="extractionForm" style="margin-top: 1rem;">
+      <!-- Filename field -->
+      <div class="form-field">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Filename</mat-label>
+          <input 
+            matInput 
+            formControlName="filename" 
+            placeholder="Enter filename"
+            aria-label="Filename for extracted PDF">
+          <mat-hint>The extracted PDF will be saved with this name (.pdf extension will be added automatically)</mat-hint>
+          <mat-error *ngIf="extractionForm.get('filename')?.hasError('required')">
+            Filename is required
+          </mat-error>
+          <mat-error *ngIf="extractionForm.get('filename')?.hasError('pattern')">
+            Filename cannot contain invalid characters (\ / : * ? " < > |)
+          </mat-error>
+        </mat-form-field>
+      </div>
+      
+      <!-- Page Range selection -->
+      <div class="form-field">
+        <label class="page-range-label">Page Range</label>
+        
+        <!-- Radio buttons as part of the form -->
+        <div class="range-type">
+          <mat-radio-group formControlName="rangeType">
+            <mat-radio-button value="all" aria-label="Extract all pages">
+              All pages (1-{{data.totalPages}})
+            </mat-radio-button>
+            <mat-radio-button value="custom" aria-label="Extract custom page range">
+              Custom range
+            </mat-radio-button>
+          </mat-radio-group>
+        </div>
+        
+        <!-- Only show the input field when custom is selected -->
+        <mat-form-field 
+          *ngIf="extractionForm.get('rangeType')?.value === 'custom'" 
+          appearance="outline" 
+          class="full-width">
+          <mat-label>Enter page numbers</mat-label>
+          <input 
+            matInput 
+            formControlName="pageRange" 
+            placeholder="e.g., 1-3, 5, 7-9"
+            aria-label="Custom page range">
+          <mat-hint>Enter page numbers and/or ranges separated by commas</mat-hint>
+          <mat-error *ngIf="extractionForm.get('pageRange')?.hasError('required')">
+            Page range is required
+          </mat-error>
+          <mat-error *ngIf="extractionForm.get('pageRange')?.hasError('pattern')">
+            Invalid format. Use format like: 1-3, 5, 7-9
+          </mat-error>
+          <mat-error *ngIf="extractionForm.get('pageRange')?.hasError('invalidRange')">
+            Invalid range: start page must be less than end page
+          </mat-error>
+          <mat-error *ngIf="extractionForm.get('pageRange')?.hasError('outOfBounds')">
+            Page numbers must be between 1 and {{data.totalPages}}
+          </mat-error>
+        </mat-form-field>
+      </div>
+    </form>
+  </mat-dialog-content>
+  
+  <mat-dialog-actions align="end">
+    <button 
+      mat-button 
+      (click)="onCancel()"
+      aria-label="Cancel extraction">
+      Cancel
+    </button>
+    <button 
+      mat-raised-button 
+      color="primary" 
+      [disabled]="extractionForm.invalid || isProcessing"
+      (click)="onSubmit()"
+      aria-label="Extract pages">
+      <span *ngIf="!isProcessing">Extract Pages</span>
+      <mat-spinner *ngIf="isProcessing" diameter="20" aria-label="Extraction in progress"></mat-spinner>
+    </button>
+  </mat-dialog-actions>
+</div>
